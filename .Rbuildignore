@@ -1,0 +1,14 @@
+^docs$
+^\.github$
+^.*\.Rproj$
+^renv$
+^renv.lock$
+\.bak$
+^README\.Rmd$
+^CITATION[.]cff$
+^LICENSE\.md$
+^python$
+^pyproject\.toml$
+^environment\.yml$
+^workflow$
+^assays$

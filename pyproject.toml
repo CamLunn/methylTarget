@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "methyltarget"
+version = "0.1.0.9000"
+description = "On-target CpG methylation count matrices (HDF5) from Bismark/DRAGEN reports for targeted bisulfite capture panels"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Cam Lunn", email = "cameron.lunn@nyulangone.org" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23", "h5py>=3.8"]
+keywords = ["methylation", "bisulfite", "targeted sequencing", "Bismark", "nf-core", "HDF5", "bsseq"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+[project.scripts]
+methyltarget = "methyltarget.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["python"]

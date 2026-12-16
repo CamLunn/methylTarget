@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: >-
+  If you use methylTarget in research, please cite the software and the
+  underlying methods used in your analysis.
+type: software
+title: "methylTarget: On-Target CpG Methylation Matrices for Targeted Bisulfite Capture Panels"
+version: 0.1.0.9000
+authors:
+  - family-names: Lunn
+    given-names: Cam
+    email: cameron.lunn@nyulangone.org
+license: MIT
+repository-code: "https://github.com/CamLunn/methylTarget"

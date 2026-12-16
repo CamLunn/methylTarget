@@ -1,0 +1,14 @@
+# conda / mamba environment for methylTarget.
+#   mamba env create -f environment.yml          (or: conda env create -f environment.yml)
+#   conda activate methyltarget
+#   pip install --no-deps .                       (from the repository folder)
+# For a shared lab install use a prefix instead of a name:
+#   mamba env create -f environment.yml -p /shared/envs/methyltarget
+name: methyltarget
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.23
+  - h5py>=3.8      # conda-forge h5py ships its own HDF5 library
+  - pip

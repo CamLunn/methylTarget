@@ -1,0 +1,22 @@
+Package: methylTarget
+Type: Package
+Title: On-Target CpG Methylation Matrices for Targeted Bisulfite Capture Panels
+Version: 0.1.0.9000
+Author: Cam Lunn
+Maintainer: Cam Lunn <cameron.lunn@nyulangone.org>
+Description: Reads the HDF5 file built by the methyltarget command line tool
+    from Bismark or DRAGEN cytosine reports: methylated and total read counts
+    for every CpG inside a capture panel's target regions. Returns count and
+    beta matrices or BSseq objects for selected samples and regions, and
+    per-sample coverage cutoffs from stored histograms. Developed for Illumina
+    TruSeq Methyl Capture EPIC; other panels work through their target BED.
+    Development version.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: rhdf5, utils
+Suggests: bsseq, GenomicRanges, IRanges, HDF5Array, DelayedArray, jsonlite,
+    methylomeTools, testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

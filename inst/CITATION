@@ -1,0 +1,10 @@
+citHeader("If you use methylTarget in research, please cite the software and the underlying methods used.")
+
+bibentry(
+  bibtype = "Manual",
+  title = "methylTarget: On-Target CpG Methylation Matrices for Targeted Bisulfite Capture Panels",
+  author = person("Cam", "Lunn"),
+  year = "2026",
+  note = "R package version 0.1.0.9000 (development version)",
+  url = "https://github.com/CamLunn/methylTarget"
+)
