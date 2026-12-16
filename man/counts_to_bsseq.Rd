@@ -22,9 +22,9 @@ Convert methylTarget counts to a BSseq object
 }
 \examples{
 if (requireNamespace("bsseq", quietly = TRUE)) {
-h5 <- system.file("extdata", "toy", "toy.h5", package = "methylTarget")
-bs <- counts_to_bsseq(read_target_counts(h5))
-bs
+  h5 <- system.file("extdata", "toy", "toy.h5", package = "methylTarget")
+  bs <- counts_to_bsseq(read_target_counts(h5))
+  bs
 }
 }
 \seealso{

@@ -45,7 +45,7 @@ Read a methylTarget HDF5 file into a BSseq object
 }
 \examples{
 if (requireNamespace("bsseq", quietly = TRUE)) {
-h5 <- system.file("extdata", "toy", "toy.h5", package = "methylTarget")
-read_target_bsseq(h5, samples = "sample_a")
+  h5 <- system.file("extdata", "toy", "toy.h5", package = "methylTarget")
+  read_target_bsseq(h5, samples = "sample_a")
 }
 }
