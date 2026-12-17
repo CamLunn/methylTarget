@@ -30,16 +30,31 @@
   stop("Unexpected dataset dimensions: ", paste(dims, collapse = " x "), call. = FALSE)
 }
 
+# rhdf5 is slow when `index` has many separate runs (one selection per run).
+# A sorted selection is read as the span from its first to its last element
+# when that span is at most 4 times longer; the extra elements are dropped in R.
+.span_read <- function(sel) {
+  if (is.null(sel)) return(list(read = NULL, keep = NULL))
+  span <- seq.int(sel[1L], sel[length(sel)])
+  if (length(span) == length(sel)) return(list(read = span, keep = NULL))
+  if (length(span) <= 4 * length(sel)) return(list(read = span, keep = match(sel, span)))
+  list(read = sel, keep = NULL)
+}
+
 # Read a CpGs x samples block. c_rows and s_cols are 1-based; NULL reads all.
 .read_block <- function(h5, name, c_rows, s_cols, n_cpg, n_sample) {
   sample_first <- .rows_are(.h5_dims(h5, name), n_sample, n_cpg, tie = TRUE)
   cs <- if (is.null(c_rows)) NULL else sort(unique(c_rows))
   ss <- if (is.null(s_cols)) NULL else sort(unique(s_cols))
-  x <- rhdf5::h5read(h5, name, index = if (sample_first) list(ss, cs) else list(cs, ss))
-  n_c <- if (is.null(cs)) n_cpg else length(cs)
-  n_s <- if (is.null(ss)) n_sample else length(ss)
+  cr <- .span_read(cs)
+  sr <- .span_read(ss)
+  x <- rhdf5::h5read(h5, name, index = if (sample_first) list(sr$read, cr$read) else list(cr$read, sr$read))
+  n_c <- if (is.null(cr$read)) n_cpg else length(cr$read)
+  n_s <- if (is.null(sr$read)) n_sample else length(sr$read)
   if (is.null(dim(x))) dim(x) <- if (sample_first) c(n_s, n_c) else c(n_c, n_s)
   if (sample_first) x <- t(x)
+  if (!is.null(cr$keep)) x <- x[cr$keep, , drop = FALSE]
+  if (!is.null(sr$keep)) x <- x[, sr$keep, drop = FALSE]
   if (!is.null(c_rows)) x <- x[match(c_rows, cs), , drop = FALSE]
   if (!is.null(s_cols)) x <- x[, match(s_cols, ss), drop = FALSE]
   storage.mode(x) <- "integer"

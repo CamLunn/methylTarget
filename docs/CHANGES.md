@@ -1,5 +1,13 @@
 # Changes
 
+## 0.1.0.9001
+
+- `read_target_counts()` and `read_target_bsseq()` are much faster for a
+  scattered subset of samples (or CpGs). They now read the contiguous span
+  around the selection and drop the extra columns in R, instead of passing
+  the scattered indices to rhdf5, which handles each run of consecutive
+  indices separately.
+
 ## 0.1.0.9000
 
 First version in this repository. It replaces an internal script

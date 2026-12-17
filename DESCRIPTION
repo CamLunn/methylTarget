@@ -1,7 +1,7 @@
 Package: methylTarget
 Type: Package
 Title: On-Target CpG Methylation Matrices for Targeted Bisulfite Capture Panels
-Version: 0.1.0.9000
+Version: 0.1.0.9001
 Author: Cam Lunn
 Maintainer: Cam Lunn <cameron.lunn@nyulangone.org>
 Description: Reads the HDF5 file built by the methyltarget command line tool
