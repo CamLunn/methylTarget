@@ -1,7 +1,6 @@
 # methylTarget
 
-> **Development status:** under active development. Check results against the
-> previous build of your data before publishing (`methyltarget compare`).
+> **Development status:** under active development.
 
 methylTarget turns the per-sample cytosine reports from a targeted bisulfite
 capture experiment into on-target methylation matrices for the whole cohort. It
@@ -114,6 +113,12 @@ same whichever CpGs are read. On a matrix of all target CpGs the result equals
 `methylomeTools::mask_matrices_by_coverage()` with the same `lo.count`,
 `hi.count`, `lo.perc` and `hi.perc`.
 
+These cutoffs are modelled on `filterByCoverage()` from methylKit (Akalin et
+al. 2012) and use its argument names. methylKit filters each sample's loaded
+methylation calls; methylTarget is meant for cohorts of hundreds of samples and
+millions of CpGs, so the percentiles come from the histograms stored when the
+database is built, and no coverage matrix has to be read to compute them.
+
 ## Example and further documentation
 
 A three-CpG toy dataset is installed with the package:
@@ -154,5 +159,17 @@ MIT license; see [LICENSE.md](LICENSE.md). Maintainer: Cam Lunn
 <cameron.lunn@nyulangone.org>.
 
 Run `citation("methylTarget")` for the software citation. Please also cite
-the tools that produced your reports, such as Bismark and nf-core/methylseq.
-See the [citation guide](docs/CITATION_GUIDE.md).
+the tools that produced your reports, such as Bismark and nf-core/methylseq,
+and bsseq if you use `BSseq` objects. See the
+[citation guide](docs/CITATION_GUIDE.md).
+
+## References
+
+- Akalin A, Kormaksson M, Li S, Garrett-Bakelman FE, Figueroa ME, Melnick A,
+  Mason CE. methylKit: a comprehensive R package for the analysis of
+  genome-wide DNA methylation profiles. *Genome Biology* 2012;13(10):R87.
+  https://doi.org/10.1186/gb-2012-13-10-r87
+- Hansen KD, Langmead B, Irizarry RA. BSmooth: from whole genome bisulfite
+  sequencing reads to differentially methylated regions. *Genome Biology*
+  2012;13(10):R83. https://doi.org/10.1186/gb-2012-13-10-r83 (the citation
+  for the bsseq package)
