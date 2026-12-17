@@ -4,14 +4,14 @@
 #   workflow/submit.sh my_truseq_config.sh
 # Sourced by the launcher and by every job, so it must stay plain bash.
 
-# ---- Inputs ------------------------------------------------------------------
+# ---- Inputs ----
 SAMPLESHEET="/path/to/samplesheet.tsv"      # sample_id, cx_path[, input_format, any metadata...]
 REFERENCE_FASTA="/path/to/Homo_sapiens.GRCh38.dna_sm.primary_assembly.fa"
 TARGETS_BED="/path/to/truseq_target_GRCh38.bed"  # TruSeq Methyl Capture EPIC targets, GRCh38
 CHROMOSOMES="human"                         # human | mouse | comma-separated list
 CPG_OVERLAP="c"                             # c: CpG's C inside a target; any: C or G inside
 
-# ---- Output ------------------------------------------------------------------
+# ---- Output ----
 OUTDIR="/path/to/output"
 H5_NAME="TruSeq_methylome.h5"
 
@@ -29,7 +29,7 @@ PROVENANCE=(
   # "targets_bed_source=<where the BED came from, liftOver chain>"
 )
 
-# ---- Software environment ----------------------------------------------------
+# ---- Software environment ----
 # A command that puts `methyltarget` on PATH inside a batch job. Examples:
 #   conda/mamba : 'source "$(conda info --base)/etc/profile.d/conda.sh" && conda activate methyltarget'
 #   module+conda: 'module load miniconda3 && source activate /shared/envs/methyltarget'
@@ -41,7 +41,7 @@ METHYLTARGET_CMD="methyltarget"   # e.g. "apptainer exec /shared/methyltarget.si
 # package available, e.g. 'module load r/4.4.1 && export R_LIBS_USER=/shared/Rlibs'
 R_ACTIVATE=""
 
-# ---- Slurm ---------------------------------------------------------------------
+# ---- Slurm ----
 SLURM_PARTITION=""          # empty = cluster default
 SLURM_ACCOUNT=""            # empty = none
 SLURM_EXTRA_ARGS=()         # e.g. (--qos=normal --mail-type=FAIL)
@@ -56,7 +56,7 @@ BATCH_SIZE=48               # samples per array task
 WORKERS_PER_BATCH=8         # reports read in parallel inside one task (= CPUs requested)
 MAX_CONCURRENT_BATCHES=4    # array throttle; shared storage, not CPU, is usually the limit
 
-# ---- HDF5 layout ---------------------------------------------------------------
+# ---- HDF5 layout ----
 COMPRESSION="gzip"; COMPRESSION_LEVEL=4
 CHUNK_CPGS=50000
 CHUNK_SAMPLES=1             # raise (e.g. 16) if you mostly read regions across many samples

@@ -22,18 +22,18 @@ one, otherwise to the target CpG at `start - 1`.
 
 ```text
 OUTDIR/
-├── methylation.h5              # name set by --h5-name
-├── target_cpgs.tsv.gz          # the target CpGs (matrix rows)
-├── target_cpgs.json            # FASTA/BED checksums and CpG list fingerprint
-├── sample_manifest.tsv
-├── run_summary.json            # versions, provenance notes, samplesheet checksum
-├── qc/
-│   ├── all_samples.qc.tsv
-│   ├── target_cpgs.by_chrom.tsv
-│   └── samples/*.qc.json
-├── intermediate/sample_npz/    # per-sample counts, reused on restart
-├── logs/                       # Slurm only
-└── provenance/<timestamp>/     # Slurm only
+  methylation.h5              # name set by --h5-name
+  target_cpgs.tsv.gz          # the target CpGs (matrix rows)
+  target_cpgs.json            # FASTA/BED checksums and CpG list fingerprint
+  sample_manifest.tsv
+  run_summary.json            # versions, provenance notes, samplesheet checksum
+  qc/
+    all_samples.qc.tsv
+    target_cpgs.by_chrom.tsv
+    samples/*.qc.json
+  intermediate/sample_npz/    # per-sample counts, reused on restart
+  logs/                       # Slurm only
+  provenance/<timestamp>/     # Slurm only
 ```
 
 ## HDF5 layout (schema 2.0)

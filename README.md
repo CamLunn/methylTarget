@@ -142,7 +142,7 @@ tool are skipped when `methyltarget` is not on the `PATH`.
 
 ## Current limitations
 
-- Human (`chr1`–`chr22`, `X`, `Y`) and mouse chromosome sets are built in;
+- Human (`chr1` to `chr22`, `X`, `Y`) and mouse chromosome sets are built in;
   other genomes need `--chromosomes` with an explicit list.
 - On-target QC counts CpG read observations, not unique fragments. Use Picard
   `CollectHsMetrics` for fragment-level rates.

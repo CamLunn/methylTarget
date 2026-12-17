@@ -9,7 +9,7 @@ the G, so extract.py tries pos and then pos - 1 against the target CpGs.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Iterator, Sequence
 
 import numpy as np
@@ -48,7 +48,6 @@ class ReadStats:
     n_lines: int = 0
     n_parsed_cpg_records: int = 0
     n_zero_coverage_records: int = 0
-    extra: dict = field(default_factory=dict)
 
 
 def iter_report_chunks(path: str, fmt: str, chroms: ChromSet, stats: ReadStats,

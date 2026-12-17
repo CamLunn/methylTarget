@@ -51,7 +51,7 @@ annotation database.
 
 - `--overlap c` (default) keeps a CpG when its C is inside a region; `--overlap any`
   also keeps it when only its G is.
-- `--chromosomes human` (default: chr1–22, X, Y), `mouse`, or a list such as
+- `--chromosomes human` (default: chr1-22, X, Y), `mouse`, or a list such as
   `chr1,chr2,chrM`. Reads on other contigs count as off-target.
 
 `target_cpgs.json` records the FASTA and BED checksums and a fingerprint of the

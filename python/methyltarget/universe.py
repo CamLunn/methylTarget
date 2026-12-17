@@ -6,7 +6,6 @@ sample intermediate so results built against another universe are not reused.
 
 from __future__ import annotations
 
-import csv
 import gzip
 import hashlib
 import io
