@@ -77,7 +77,7 @@ bs <- read_target_bsseq(h5)            # or backend = "hdf5" for large cohorts
 | Task | Functions |
 |---|---|
 | File contents | `target_h5_info()`, `target_samples()`, `target_cpgs()`, `select_target_cpgs()` |
-| Counts and beta values | `read_target_counts()`, `read_target_beta()` |
+| Counts and beta values | `read_target_counts()`, `read_target_counts_filtered()`, `read_target_beta()` |
 | BSseq objects | `read_target_bsseq()`, `counts_to_bsseq()` |
 | Coverage cutoffs | `coverage_cutoffs_from_hist()`, `apply_sample_coverage_cutoffs()`, `coverage_hist_list()`, `export_coverage_hist_rds()` |
 
@@ -105,6 +105,16 @@ can be computed without reading the coverage matrix:
 cut <- coverage_cutoffs_from_hist(h5, lo.count = 10, hi.perc = 99.9)
 x <- read_target_counts(h5, regions = my_regions)
 x <- apply_sample_coverage_cutoffs(x, cut, lo.count = 10)
+bs <- counts_to_bsseq(x)
+```
+
+For a whole cohort, `read_target_counts_filtered()` does these steps in blocks
+of CpGs, optionally with several R processes, and drops CpGs that are missing
+in too many samples:
+
+```r
+x <- read_target_counts_filtered(h5, lo.count = 10, hi.perc = 99.9,
+                                 max_missing_prop = 0.2, workers = 20)
 bs <- counts_to_bsseq(x)
 ```
 

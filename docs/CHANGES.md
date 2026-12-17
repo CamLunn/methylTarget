@@ -1,5 +1,13 @@
 # Changes
 
+## 0.1.0.9002
+
+- New `read_target_counts_filtered()`: reads counts in blocks of CpGs, applies
+  per-sample coverage limits, drops CpGs missing in more than
+  `max_missing_prop` of samples, and can read the blocks with several R
+  processes (`workers`). The result doesn't depend on `block_size` or
+  `workers`.
+
 ## 0.1.0.9001
 
 - `read_target_counts()` and `read_target_bsseq()` are much faster for a

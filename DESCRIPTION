@@ -1,7 +1,7 @@
 Package: methylTarget
 Type: Package
 Title: On-Target CpG Methylation Matrices for Targeted Bisulfite Capture Panels
-Version: 0.1.0.9001
+Version: 0.1.0.9002
 Author: Cam Lunn
 Maintainer: Cam Lunn <cameron.lunn@nyulangone.org>
 Description: Reads the HDF5 file built by the methyltarget command line tool
@@ -14,7 +14,7 @@ Description: Reads the HDF5 file built by the methyltarget command line tool
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
-Imports: rhdf5, utils
+Imports: parallel, rhdf5, utils
 Suggests: bsseq, GenomicRanges, IRanges, HDF5Array, DelayedArray, jsonlite,
     methylomeTools, testthat (>= 3.0.0)
 Config/testthat/edition: 3
